@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tela</title>
+<meta name="claude:search" content="Calculadora para saber cuántos metros de tela comprar para un proyecto de costura. Se introduce el ancho de la tela, el margen de costura y las medidas de cada pieza rectangular, y la página coloca las piezas sobre la tela con o sin giro y dibuja el plano de corte. Parecida a un planificador de corte o de marcada de patrones.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header><div><h1><img class="logo" src="img/logo.svg" alt="" width="54" height="54">Calculadora de tela</h1><p>Indica el ancho de la tela y las piezas que vas a cortar: las colocamos sobre la tela y te decimos cuántos metros comprar.</p></div></header>
+
+<main>
+<section class="form" aria-label="Datos">
+  <fieldset>
+    <legend>Tela</legend>
+    <label for="W">Ancho de la tela <small>El que indica el fabricante, de orillo a orillo</small>
+      <span class="unit"><input id="W" type="number" min="10" step="1" inputmode="decimal" value="140"><span>cm</span></span></label>
+    <div>
+      <div class="q">¿Se pueden girar las piezas? <small>No, si el estampado o el material (pelo, brillo) tienen sentido</small></div>
+      <div class="seg" role="group" aria-label="Orientación">
+        <button type="button" id="oFix" aria-pressed="true">No, tiene dirección</button>
+        <button type="button" id="oFree" aria-pressed="false">Sí, da igual</button>
+      </div>
+    </div>
+    <div class="row">
+      <label for="seamOn">Margen de costura
+        <select id="seamOn"><option value="1">Sí, añadirlo</option><option value="0">No, ya va incluido</option></select></label>
+      <label for="S" id="sWrap">Margen por lado
+        <span class="unit"><input id="S" type="number" min="0" step="0.1" inputmode="decimal" value="1.5"><span>cm</span></span></label>
+    </div>
+    <label for="R">Redondear la compra a <small>Se añade al total del largo</small>
+      <select id="R"><option value="1">1 cm (exacto)</option><option value="10" selected>10 cm</option><option value="25">25 cm</option><option value="50">50 cm</option><option value="100">1 m</option></select></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Piezas</legend>
+    <p class="hint">Medidas finales de cada rectángulo. <b>Ancho</b> va de orillo a orillo; <b>largo</b> va a lo largo de la tela, en el sentido del estampado.</p>
+    <div class="ph"><span>Nombre</span><span>Ancho</span><span>Largo</span><span>Cant.</span><span></span></div>
+    <div id="list"></div>
+    <button type="button" id="add">+ Añadir pieza</button>
+    <p class="hint" id="sample">Ejemplo de partida: un cojín de 45 × 45 cm con cierre de solapa. Cámbialo por tus piezas.</p>
+  </fieldset>
+</section>
+
+<section class="out" aria-label="Resultado">
+  <div class="big">
+    <div><div class="l">Tienes que comprar</div><div class="n" id="buy">–</div></div>
+    <div class="stats"><span>Largo ocupado <b id="used">–</b></span><span>Aprovechamiento <b id="eff">–</b></span><span>Piezas <b id="cnt">–</b></span></div>
+  </div>
+  <div id="err" role="alert"></div>
+  <div class="board"><svg id="svg" role="img" aria-label="Plano de corte de la tela"></svg></div>
+  <div class="legend"><span><i></i>Línea de corte</span><span><i class="d"></i>Línea de costura</span><span><i class="r"></i>Hasta dónde comprar</span></div>
+</section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
