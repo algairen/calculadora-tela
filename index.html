@@ -21,7 +21,14 @@
     <label for="W">Ancho de la tela <small>El que indica el fabricante, de orillo a orillo</small>
       <span class="unit"><input id="W" type="number" min="10" step="1" inputmode="decimal" value="140"><span>cm</span></span></label>
     <div>
-      <div class="q">¿Se pueden girar las piezas? <small>No, si el estampado o el material (pelo, brillo) tienen sentido</small></div>
+      <div class="q">¿Se cortan al doblez? <small>La tela se dobla por la mitad a lo largo, juntando orillo con orillo, y se corta a doble capa</small></div>
+      <div class="seg" role="group" aria-label="Corte al doblez">
+        <button type="button" id="fNo" aria-pressed="true">No, tela abierta</button>
+        <button type="button" id="fYes" aria-pressed="false">Sí, al doblez</button>
+      </div>
+    </div>
+    <div id="rotWrap">
+      <div class="q">¿Se pueden girar las piezas? <small id="rotHint">No, si el estampado o el material (pelo, brillo) tienen sentido</small></div>
       <div class="seg" role="group" aria-label="Orientación">
         <button type="button" id="oFix" aria-pressed="true">No, tiene dirección</button>
         <button type="button" id="oFree" aria-pressed="false">Sí, da igual</button>
@@ -39,8 +46,8 @@
 
   <fieldset>
     <legend>Piezas</legend>
-    <p class="hint">Medidas finales de cada rectángulo. <b>Ancho</b> va de orillo a orillo; <b>largo</b> va a lo largo de la tela, en el sentido del estampado.</p>
-    <div class="ph"><span>Nombre</span><span>Ancho</span><span>Largo</span><span>Cant.</span><span></span></div>
+    <p class="hint" id="pHint">Medidas finales de cada rectángulo. <b>Ancho</b> va de orillo a orillo; <b>largo</b> va a lo largo de la tela, en el sentido del estampado.</p>
+    <div class="ph"><span>Nombre</span><span>Ancho</span><span>Largo</span><span>Cant.</span><span class="fc" title="Pieza pegada al doblez: sin margen de costura en ese lado">Doblez</span><span></span></div>
     <div id="list"></div>
     <button type="button" id="add">+ Añadir pieza</button>
     <p class="hint" id="sample">Ejemplo de partida: un cojín de 45 × 45 cm con cierre de solapa. Cámbialo por tus piezas.</p>
@@ -54,7 +61,7 @@
   </div>
   <div id="err" role="alert"></div>
   <div class="board"><svg id="svg" role="img" aria-label="Plano de corte de la tela"></svg></div>
-  <div class="legend"><span><i></i>Línea de corte</span><span><i class="d"></i>Línea de costura</span><span><i class="r"></i>Hasta dónde comprar</span></div>
+  <div class="legend"><span><i></i>Línea de corte</span><span><i class="d"></i>Línea de costura</span><span><i class="r"></i>Hasta dónde comprar</span><span id="lgFold" hidden><i class="f"></i>Doblez</span></div>
 </section>
 </main>
 
